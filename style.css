@@ -1,0 +1,113 @@
+
+:root {
+    --burgundy: #4b1025;
+    --dark-burgundy: #260814;
+    --deep-gold: #a77b38;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+}
+
+html {
+    font-family: "DM Sans", sans-serif;
+}
+
+body {
+    background: var(--dark-burgundy);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: "Libre Baskerville", serif;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background-image:
+        linear-gradient(135deg, rgba(91, 8, 24, 0.58), rgba(38, 8, 20, 0.68)),
+        radial-gradient(ellipse at center, rgba(167, 123, 56, 0.22), transparent 72%),
+        url("assets/burgundy-background.png");
+    background-position: center;
+    background-size: auto, auto, cover;
+    background-repeat: no-repeat;
+}
+
+.floating-boxes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 50px;
+    width: min(100%, 1100px, calc(225vh - 8px));
+}
+
+.floating-box {
+    display: block;
+    aspect-ratio: 3 / 4;
+    min-width: 0;
+    cursor: pointer;
+    border: 1px solid rgba(167, 123, 56, 0.52);
+    border-radius: 30px;
+    background: rgba(38, 8, 20, 0.34);
+    box-shadow: 0 16px 40px rgba(20, 3, 10, 0.3), inset 0 0 28px rgba(167, 123, 56, 0.08);
+    backdrop-filter: blur(2px);
+    animation: float 5s ease-in-out infinite;
+}
+
+.floating-box:nth-child(1) {
+    background-image: url("assets/left-box-image.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.floating-box:nth-child(2) {
+    animation-delay: -1.7s;
+    background-image: url("assets/right-box-image.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.floating-box:nth-child(3) {
+    animation-delay: -3.4s;
+}
+
+@keyframes float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .floating-box {
+        animation: none;
+    }
+}
